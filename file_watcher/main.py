@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from pika import BlockingConnection, ConnectionParameters, PlainCredentials  # type: ignore
-from pika.adapters.blocking_connection import BlockingChannel  # type: ignore
+from pika import BlockingConnection, ConnectionParameters, PlainCredentials
+from pika.adapters.blocking_connection import BlockingChannel
 
 from file_watcher.health import Heartbeat
 from file_watcher.lastrun_file_monitor import create_last_run_detector
@@ -75,7 +75,7 @@ class FileWatcher:
     received those messages.
     """
 
-    def __init__(self, config: Config):
+    def __init__(self, config: Config) -> None:
         self.config = config
 
     def _get_channel(self) -> BlockingChannel:
