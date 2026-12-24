@@ -34,7 +34,7 @@ class LastRunDetector:
         fia_api_url: str,
         fia_api_api_key: str,
         request_timeout_length: int = 1,
-    ):
+    ) -> None:
         self.instrument = instrument
         self.fia_api_url = fia_api_url
         self.fia_api_api_key = fia_api_api_key

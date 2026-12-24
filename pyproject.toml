@@ -31,7 +31,7 @@ test = [
 ]
 
 code-inspection = [
-    "mypy==2.4.1",
+    "ty==1.5.0",
     "types-PyYAML==6.0.12.20261103",
     "file_watcher[test]",
     "file_watcher[operator]",
@@ -68,6 +68,7 @@ select = [
     "S",     # flake8-bandit - Flake8 security
     "B",     # flake8-bugbear - Finding likely bugs and design problems
     "A",     # flake8-builtins - Finds code shadowing builtins
+    "ANN",   # flake8-annotations - Enforce type annotations
     "COM",   # flake8-commas - Find and fixes issues with commas in lists/dicts
     "C4",    # flake8-comprehensions - Simplify list/dict comprehension
     "DTZ",   # flake8-datetimez - Ensure timezones are enforced for code
@@ -93,7 +94,20 @@ ignore = [
     "S101",    # flake8-bandit - Use of assert (all over pytest tests)
     "ISC001",  # Conflicts with the formatter
     "COM812",  # Conflicts with the formatter
+    "ANN401",  # Dynamically typed expressions (typing.Any) are allowed, matching mypy --strict
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"test/**" = ["ANN"]
 
 [tool.ruff.lint.pylint]
 max-args = 10
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+missing-type-argument = "error"
+unsound-assignment = "error"
+unsound-return = "error"
+
+[tool.ty.analysis]
+strict-equality-semantics = true
